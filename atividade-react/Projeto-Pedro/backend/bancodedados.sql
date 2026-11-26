@@ -542,3 +542,94 @@ FROM Usuario u
 LEFT JOIN Bibliotecario b ON u.User_ID = b.User_ID;
 
 SELECT * FROM vw_configuracoes_conta;
+
+
+
+/*
+VIEW
+
+CREATE OR REPLACE VIEW vw_catalogo_principal AS
+SELECT 
+    e.EBook_ID,
+    e.Titulo,
+    a.Nome AS Autor,
+    c.Nome AS Categoria,
+    e.Ano,
+    e.Paginas,
+    e.Descricao,
+    e.Capa,
+    Media_Avaliacao(e.EBook_ID) AS Avaliacao_Media,
+    estim_tempo_leitura(e.EBook_ID) AS Dias_Estimados_Leitura
+FROM EBook e
+INNER JOIN Autor a ON e.Autor_ID = a.Autor_ID
+INNER JOIN Categoria c ON e.Ctego_ID = c.Ctego_ID;
+
+COMANDO:
+select * from vw_catalogo_principal;
+*/
+
+/*
+FUNCTION
+
+DROP FUNCTION IF EXISTS Progresso_Leitura_Porcent;
+DELIMITER //
+
+CREATE FUNCTION Progresso_Leitura_Porcent(idAluno INT, idLivro INT)
+RETURNS INT
+READS SQL DATA
+BEGIN
+    DECLARE qtd_pagina_total INT DEFAULT 0;
+    DECLARE paginas_lidas INT DEFAULT 0;
+    DECLARE prcnt_calculado INT DEFAULT 0;
+    
+    SELECT Paginas INTO qtd_pagina_total 
+    FROM EBook 
+    WHERE EBook_ID = idLivro;
+    
+    SELECT Pagina_Lidas INTO paginas_lidas 
+    FROM Progresso_Livro 
+    WHERE EBook_ID = idLivro AND User_ID = idAluno;
+    
+    IF qtd_pagina_total > 0 AND paginas_lidas IS NOT NULL THEN
+        SET prcnt_calculado = ROUND((paginas_lidas / qtd_pagina_total) * 100);
+        IF prcnt_calculado > 100 THEN
+            SET prcnt_calculado = 100;
+        END IF;
+        RETURN prcnt_calculado;
+    ELSE
+        RETURN 0;
+    END IF;
+END //
+
+DELIMITER ;
+
+EXECUÇÃO
+
+SELECT Progresso_Leitura_Porcent(1, 1) AS Porcentagem_Lida;
+*/
+
+/*
+STORED PROCEDURE (SP)
+
+DELIMITER //
+
+CREATE PROCEDURE sp_BuscarEBookPorTitulo(IN p_Titulo VARCHAR(255))
+BEGIN
+    SELECT 
+        e.EBook_ID, 
+        e.Titulo, 
+        a.Nome AS Autor, 
+        c.Nome AS Categoria, 
+        e.Ano
+    FROM EBook e
+    INNER JOIN Autor a ON e.Autor_ID = a.Autor_ID
+    INNER JOIN Categoria c ON e.Ctego_ID = c.Ctego_ID
+    WHERE e.Titulo LIKE CONCAT('%', p_Titulo, '%');
+END //
+
+DELIMITER ;
+
+EXECUÇÃO
+
+CALL sp_BuscarEBookPorTitulo('Dom');
+*/
