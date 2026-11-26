@@ -50,9 +50,25 @@ export function HomePage({
           </div>
           <div className="hidden md:grid grid-cols-3 gap-3">
             {books.slice(0, 6).map((b) => (
-              <div key={b.id} className="rounded overflow-hidden shadow-lg aspect-[2/3]">
-                <div className="w-full h-full bg-primary/40 flex items-end p-3">
-                  <span className="text-primary-foreground/80 text-xs font-medium leading-tight line-clamp-2" style={{ fontFamily: "'Libre Baskerville', serif" }}>{b.title}</span>
+              <div
+                key={b.id}
+                className="rounded overflow-hidden shadow-lg aspect-[2/3] relative"
+              >
+                {b.cover && (
+                  <img
+                    src={b.cover}
+                    alt={`Capa do livro ${b.title}`}
+                    className="w-full h-full object-cover absolute inset-0"
+                  />
+                )}
+
+                <div className="w-full h-full bg-primary/40 flex items-end p-3 relative">
+                  <span
+                    className="text-primary-foreground/80 text-xs font-medium leading-tight line-clamp-2"
+                    style={{ fontFamily: "'Libre Baskerville', serif" }}
+                  >
+                    {b.title}
+                  </span>
                 </div>
               </div>
             ))}
@@ -76,8 +92,8 @@ export function HomePage({
               key={categoria.ctego_id}
               onClick={() => setGenre(categoria.nome)}
               className={`px-3 py-1 text-xs rounded-full border transition-colors ${genre === categoria.nome
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "bg-card text-muted-foreground border-border hover:border-primary/50 hover:text-foreground"
+                ? "bg-primary text-primary-foreground border-primary"
+                : "bg-card text-muted-foreground border-border hover:border-primary/50 hover:text-foreground"
                 }`}
               style={{
                 fontFamily: "'DM Mono', monospace",
