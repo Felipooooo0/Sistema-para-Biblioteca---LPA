@@ -1,0 +1,130 @@
+@custom-variant dark (&:is(.dark *));
+
+.figma-theme {
+  --font-size: 16px;
+  --background: #f5f0e8;
+  --foreground: #1a2e20;
+  --card: #faf7f2;
+  --card-foreground: #1a2e20;
+  --popover: #faf7f2;
+  --popover-foreground: #1a2e20;
+  --primary: #1a3a2a;
+  --primary-foreground: #f5f0e8;
+  --secondary: #e8e0d0;
+  --secondary-foreground: #1a3a2a;
+  --muted: #ede7da;
+  --muted-foreground: #6b6354;
+  --accent: #c97d2a;
+  --accent-foreground: #ffffff;
+  --destructive: #b83232;
+  --destructive-foreground: #ffffff;
+  --border: rgba(26, 42, 32, 0.15);
+  --input: transparent;
+  --input-background: #eee8dc;
+  --switch-background: #b0a890;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #1a3a2a;
+  --radius: 0.375rem;
+}
+
+.figma-theme.dark,
+.figma-theme .dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  .figma-theme {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-size: var(--font-size);
+    min-height: 100vh;
+  }
+
+  .figma-theme * {
+    @apply border-border outline-ring/50;
+  }
+
+  .figma-theme h1 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  .figma-theme h2 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  .figma-theme h3 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  .figma-theme h4 {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  .figma-theme label,
+  .figma-theme button {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  .figma-theme input {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+  }
+}

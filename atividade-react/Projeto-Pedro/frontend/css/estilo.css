@@ -1,0 +1,181 @@
+/* =========================================================
+   ESTILO GERAL - SISTEMA DE GESTÃO ESCOLAR
+   ========================================================= */
+
+body {
+    background-color: #f3f7f4;
+    color: #1e2923;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================================================
+   MENU
+   ========================================================= */
+
+.navbar {
+    min-height: 64px;
+    background-color: #1b4332 !important; /* Verde escuro */
+}
+
+.navbar-brand {
+    font-size: 1.25rem;
+    letter-spacing: 0.3px;
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   TÍTULOS
+   ========================================================= */
+
+h1, h2, h3, h4, h5, h6 {
+    color: #1b4332;
+}
+
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+
+.card {
+    border-radius: 12px;
+    border: 1px solid #e0eadd;
+}
+
+.card-title {
+    color: #1b4332;
+}
+
+
+/* =========================================================
+   FORMULÁRIOS
+   ========================================================= */
+
+.form-label {
+    font-weight: 600;
+    color: #2d6a4f;
+}
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+    border-color: #b7d5c4;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #2d6a4f;
+    box-shadow: 0 0 0 0.2rem rgba(45, 106, 79, 0.2);
+}
+
+
+/* =========================================================
+   BOTÕES (Sobrescrevendo padrões do Bootstrap)
+   ========================================================= */
+
+.btn {
+    border-radius: 8px;
+}
+
+.btn-primary {
+    font-weight: 600;
+    background-color: #2d6a4f !important;
+    border-color: #2d6a4f !important;
+    color: #ffffff !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: #1b4332 !important;
+    border-color: #1b4332 !important;
+}
+
+.btn-outline-primary {
+    color: #2d6a4f !important;
+    border-color: #2d6a4f !important;
+    font-weight: 600;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn-outline-primary:active {
+    background-color: #2d6a4f !important;
+    border-color: #2d6a4f !important;
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   TABELAS
+   ========================================================= */
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    white-space: nowrap;
+    background-color: #e8f0ec;
+    color: #1b4332;
+}
+
+.table tbody td {
+    vertical-align: middle;
+}
+
+
+/* =========================================================
+   FILTRO
+   ========================================================= */
+
+.filtro-alunos {
+    border-radius: 12px;
+    background-color: #ffffff;
+    border: 1px solid #e0eadd;
+}
+
+
+/* =========================================================
+   MENSAGENS
+   ========================================================= */
+
+#mensagem {
+    font-weight: 600;
+    color: #2d6a4f;
+}
+
+
+
+@media (max-width: 768px) {
+
+    main.container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+
+}
+
+
+.card {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 0.5rem 1rem
+        rgba(27, 67, 50, 0.15) !important;
+}

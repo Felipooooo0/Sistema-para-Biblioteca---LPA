@@ -1,0 +1,16 @@
+# Dependências (ignora em todas as subpastas)
+node_modules/
+
+# Arquivos de ambiente / senhas
+.env
+.env.*
+!.env.example
+
+# Builds de produção
+dist/
+build/
+
+# Logs e cache
+*.log
+npm-debug.log*
+.DS_Store
